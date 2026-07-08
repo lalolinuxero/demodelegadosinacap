@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro de Participación Estudiantil - Escritorio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f5f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Barra de Navegación Superior (Escritorio) */
+        .inacap-navbar {
+            background-color: white;
+            width: 100%;
+            height: 65px;
+            border-bottom: 1px solid #eae6ee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            color: #555;
+            font-size: 20px;
+        }
+
+        .nav-left i, .nav-right i {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-left i:hover, .nav-right i:hover {
+            color: #ba3843;
+        }
+
+        .logo-inacap {
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .user-nav-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+        .notification-icon {
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ba3843;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            padding: 30px 20px;
+        }
+
+        /* Bloque de Información del Delegado Superior */
+        .user-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #eae6ee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+        }
+
+        .user-profile-header h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 2px;
+        }
+
+        .user-profile-header p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Encabezado Principal */
+        .main-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 20px;
+        }
+
+        /* Banner del Foro */
+        .forum-banner {
+            background: linear-gradient(90deg, #533b75 0%, #ba3843 100%);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        /* Tarjeta del Delegado */
+        .delegate-card {
+            background: linear-gradient(90deg, #eaddf7 0%, #fff4da 100%);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .delegate-info h3 {
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(0, 0, 0, 0.06);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        /* Lista de Consultas */
+        .topic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #eae6ee;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            padding: 16px;
+            gap: 15px;
+        }
+
+        .topic-content h4 {
+            font-size: 15px;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .topic-responses {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .topic-description {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* Panel Lateral Derecho de las Tarjetas (Métricas) */
+        .topic-stats-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 4px solid #fff4da;
+            padding-left: 15px;
+            height: 100%;
+        }
+
+        .user-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-group img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-right: -8px;
+            object-fit: cover;
+        }
+
+        .stats-icons {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .stats-icons span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stats-icons i {
+            color: #777;
+        }
+
+        /* Botón Crear Consulta */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-create {
+            background-color: #38293d;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+
+        .btn-create:hover {
+            background-color: #4f3b55;
+        }
+
+   
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #eae6ee;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .activity-details h5 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .activity-details p {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .trends-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .trend-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .trend-item i {
+            color: #ba3843;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="inacap-navbar">
+    <div class="nav-left">
+        <i class="fa-solid fa-bars"></i>
+        <img src="inacap.png" alt="INACAP" class="logo-inacap">
+    </div>
+    <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-grip"></i>
+        <div class="notification-icon">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">0</span>
+        </div>
+        <img src="delegado.png" alt="Profile" class="user-nav-avatar">
+    </div>
+</div>
+
+<div class="container">
+    
+    
+    <div class="user-profile-header">
+        <img src="delegado.png" alt="Eduardo" class="avatar">
+        <div>
+            <h4>EDUARDO ARTURO CARABONI VALENZUELA</h4>
+            <p>Carrera de: Ingeniería en Ciberseguridad</p>
+        </div>
+    </div>
+
+    <h2 class="main-title">Foro de Participación Estudiantil: Delegados Estudiantiles</h2>
+    
+    <div class="forum-banner">
+        Foro de Información y Consultas
+    </div>
+
+    <!-- Tarjeta del Delegado -->
+    <div class="delegate-card">
+        <img src="delegado.png" alt="Delegado" class="avatar">
+        <div class="delegate-info">
+            <h3>CONSULTAS Y ALERTAS (DELEGADO EDUARDO CARABONI)</h3>
+            <div class="tags">
+                <span class="tag">Académico</span>
+                <span class="tag">Infraestructura</span>
+                <span class="tag">Coordinación</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de Consultas -->
+    <div class="topic-list">
+        
+        <!-- Elemento 1 -->
+        <div class="topic-card">
+            <img src="delegado.png" alt="Eduardo" class="avatar">
+            <div class="topic-content">
+                <h4>ACTUALIZACIÓN SOFTWARE LABORATORIO 201</h4>
+                <div class="topic-responses">120 respuestas</div>
+                <p class="topic-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod diverno actualización software laboratorio B-201.</p>
+            </div>
+            <div class="topic-stats-wrapper">
+                <div class="user-group">
+                    <img src="delegado.png" alt="User">
+                    <img src="delegado.png" alt="User">
+                    <img src="delegado.png" alt="User">
+                </div>
+                <div class="stats-icons">
+                    <span><i class="fa-regular fa-heart"></i> 120</span>
+                    <span><i class="fa-regular fa-comment"></i> 9</span>
+                    <span><i class="fa-solid fa-share-nodes"></i> 8</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elemento 2 -->
+        <div class="topic-card">
+            <img src="delegado.png" alt="Eduardo" class="avatar">
+            <div class="topic-content">
+                <h4>CAMBIO FECHA EVALUACIÓN REDES</h4>
+                <div class="topic-responses">95 respuestas</div>
+                <p class="topic-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam onomoo fecha cambio fecha evaluación redes.</p>
+            </div>
+            <div class="topic-stats-wrapper">
+                <div class="user-group">
+                    <img src="delegado.png" alt="User">
+                    <img src="delegado.png" alt="User">
+                    <img src="delegado.png" alt="User">
+                </div>
+                <div class="stats-icons">
+                    <span><i class="fa-regular fa-heart"></i> 15</span>
+                    <span><i class="fa-regular fa-comment"></i> 15</span>
+                    <span><i class="fa-solid fa-share-nodes"></i> 9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elemento 3 -->
+        <div class="topic-card">
+            <img src="delegado.png" alt="Eduardo" class="avatar">
+            <div class="topic-content">
+                <h4>MEJORAS CONECTIVIDAD WI-FI</h4>
+                <div class="topic-responses">80 respuestas</div>
+                <p class="topic-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam noomon mejoras conectividad wi-fi et mejoras conectividad wi-fi..</p>
+            </div>
+            <div class="topic-stats-wrapper">
+                <div class="user-group">
+                    <img src="delegado.png" alt="User">
+                    <img src="delegado.png" alt="User">
+                    <img src="delegado.png" alt="User">
+                </div>
+                <div class="stats-icons">
+                    <span><i class="fa-regular fa-heart"></i> 10</span>
+                    <span><i class="fa-regular fa-comment"></i> 15</span>
+                    <span><i class="fa-solid fa-share-nodes"></i> 4</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-create">CREAR NUEVA CONSULTA</button>
+    </div>
+
+    <!-- Sección Inferior -->
+    <div class="bottom-grid">
+        <div class="panel">
+            <div class="panel-title">Actividad</div>
+            <div class="activity-item">
+                <img src="delegado.png" alt="Eduardo" class="avatar">
+                <div class="activity-details">
+                    <h5>EDUARDO ARTURO CARABONI VALENZUELA</h5>
+                    <p>211 respuestas te cumina 6 de nustie realitido</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Tendencias</div>
+            <div class="trends-list">
+                <div class="trend-item">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                    <div>Actualización Software Laboratorio 201</div>
+                </div>
+                <div class="trend-item">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                    <div>Cambio Fecha Evaluación Redes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
